@@ -510,8 +510,8 @@ export function App() {
             )}
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              {/* LEFT: CONTROLS PANEL (4 cols) */}
-              <div className="space-y-3.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:col-span-4">
+              {/* RIGHT: CONTROLS PANEL (4 cols) */}
+              <div className="space-y-3.5 self-start rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:order-2 lg:col-span-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                   <h2 className="flex items-center gap-2 text-sm font-black text-slate-800">
                     <Sliders className="h-4 w-4 text-emerald-600" />
@@ -775,8 +775,8 @@ export function App() {
                 </div>
               </div>
 
-              {/* RIGHT: VISUALIZER + ELECTRONIC SCALE + LIVE FEEDBACK (8 cols) */}
-              <div className="space-y-3.5 lg:col-span-8">
+              {/* LEFT: VISUALIZER + ELECTRONIC SCALE + LIVE FEEDBACK (8 cols) */}
+              <div className="space-y-3.5 lg:order-1 lg:col-span-8">
                 {/* Animated Spin Dryer Dual Canvas */}
                 <SpinDryerVisualizer
                   params={params}
@@ -893,7 +893,7 @@ export function App() {
 
                   {records.length === 0 ? (
                     <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 py-5 text-center text-xs text-slate-500">
-                      尚未有實驗紀錄。調整左側變因後按下「<strong>開始脫水實驗</strong>」，系統會自動記錄每組數據並協助檢查變因控制！
+                      尚未有實驗紀錄。調整右側變因後按下「<strong>開始脫水實驗</strong>」，系統會自動記錄每組數據並協助檢查變因控制！
                     </div>
                   ) : (
                     <div className="overflow-x-auto">

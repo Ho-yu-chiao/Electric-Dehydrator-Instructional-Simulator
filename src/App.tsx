@@ -1060,7 +1060,7 @@ export function App() {
                           實驗 #{r.trialNumber}（
                           {getMaterial(r.params.materialId).shortName}/
                           {getPlacement(r.params.placementId).shortName}/
-                          {r.params.rpm}轉/{r.params.duration}秒）
+                          轉速{r.params.rpm}/{r.params.duration}秒）
                         </option>
                       ))}
                     </select>
@@ -1075,7 +1075,7 @@ export function App() {
                           實驗 #{r.trialNumber}（
                           {getMaterial(r.params.materialId).shortName}/
                           {getPlacement(r.params.placementId).shortName}/
-                          {r.params.rpm}轉/{r.params.duration}秒）
+                          轉速{r.params.rpm}/{r.params.duration}秒）
                         </option>
                       ))}
                     </select>

@@ -64,10 +64,10 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
     const parts: string[] = [];
     if (uniqueMats > 1) parts.push(getMaterial(r.params.materialId).shortName);
     if (uniquePlaces > 1) parts.push(getPlacement(r.params.placementId).shortName);
-    if (uniqueRpms > 1) parts.push(`${r.params.rpm}轉`);
+    if (uniqueRpms > 1) parts.push(`轉速${r.params.rpm}`);
     if (uniqueDurs > 1) parts.push(`${r.params.duration}秒`);
     if (parts.length === 0) {
-      return `${r.params.rpm}轉/${r.params.duration}秒`;
+      return `轉速${r.params.rpm}/${r.params.duration}秒`;
     }
     return parts.slice(0, 2).join('・');
   };

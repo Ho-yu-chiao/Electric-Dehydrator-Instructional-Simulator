@@ -595,7 +595,7 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
       ctx.fillStyle = '#334155';
       ctx.font = '700 10px "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('電機', sideCx, baseTopY + 40);
+      ctx.fillText('馬達', sideCx, baseTopY + 40);
 
       // Red & Black wires connecting battery box to motor
       ctx.lineWidth = 2.5;
@@ -808,8 +808,6 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
         ctx.fillStyle = '#0f172a';
         ctx.textAlign = 'center';
         ctx.fillText('電池盒', batX + 27, batY - 8);
-        ctx.fillStyle = '#92400e';
-        ctx.fillText('拼圖底座＋3M膠', sideCx, baseTopY + 72);
       }
 
       // Energy conversion indicator badge at bottom right

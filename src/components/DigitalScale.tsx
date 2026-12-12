@@ -1,7 +1,6 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Activity, Droplets, Gauge, Scale, Timer } from 'lucide-react';
 import {
-  generateTimeSeries,
   type SimulationFrame,
   type SimulationParams,
 } from '../data/physics';
@@ -19,41 +18,8 @@ export const DigitalScale: React.FC<DigitalScaleProps> = ({
   isRunning,
   isFinished,
 }) => {
-  const curvePoints = useMemo(() => generateTimeSeries(params, 30), [params]);
-
   const progressPct =
     params.duration > 0 ? Math.min(100, (frame.elapsed / params.duration) * 100) : 0;
-
-  // Mini SVG sparkline for live dehydration curve
-  const maxWater = Math.max(1, frame.initialWater);
-  const svgW = 280;
-  const svgH = 74;
-  const padL = 26;
-  const padR = 10;
-  const padT = 8;
-  const padB = 18;
-  const plotW = svgW - padL - padR;
-  const plotH = svgH - padT - padB;
-
-  const fullPath = curvePoints
-    .map((pt, i) => {
-      const x = padL + (pt.t / params.duration) * plotW;
-      const y = padT + plotH - (pt.waterRemoved / maxWater) * plotH;
-      return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-    })
-    .join(' ');
-
-  const activePoints = curvePoints.filter((pt) => pt.t <= frame.elapsed + 0.01);
-  const activePath = activePoints
-    .map((pt, i) => {
-      const x = padL + (pt.t / params.duration) * plotW;
-      const y = padT + plotH - (pt.waterRemoved / maxWater) * plotH;
-      return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-    })
-    .join(' ');
-
-  const curX = padL + (frame.elapsed / params.duration) * plotW;
-  const curY = padT + plotH - (frame.waterRemoved / maxWater) * plotH;
 
   const stabilityStyles = {
     stable: {
@@ -77,7 +43,7 @@ export const DigitalScale: React.FC<DigitalScaleProps> = ({
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
       {/* Electronic Scale Display */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm md:col-span-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm md:col-span-6">
         <div className="mb-2 flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
             <Scale className="h-4 w-4 text-emerald-600" />
@@ -125,7 +91,7 @@ export const DigitalScale: React.FC<DigitalScaleProps> = ({
       </div>
 
       {/* Key Metrics: Water Removed, Dehydration Rate, Stability */}
-      <div className="grid grid-cols-3 gap-2.5 md:col-span-4">
+      <div className="grid grid-cols-3 gap-2.5 md:col-span-6">
         <div className="flex flex-col justify-between rounded-2xl border border-sky-200 bg-sky-50/70 p-3 shadow-sm">
           <div className="flex items-center gap-1 text-xs font-bold text-sky-800">
             <Droplets className="h-3.5 w-3.5" />
@@ -179,63 +145,6 @@ export const DigitalScale: React.FC<DigitalScaleProps> = ({
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Live Dehydration Curve Sparkline */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm md:col-span-3">
-        <div className="mb-1 flex items-center justify-between text-xs font-bold text-slate-600">
-          <span>即時甩水曲線 (g)</span>
-          <span className="font-mono text-[11px] font-semibold text-sky-600">
-            離心力 {frame.centrifugalG} G
-          </span>
-        </div>
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="h-auto w-full">
-          {/* Grid lines */}
-          <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#cbd5e1" strokeWidth="1" />
-          <line
-            x1={padL}
-            y1={padT + plotH}
-            x2={svgW - padR}
-            y2={padT + plotH}
-            stroke="#cbd5e1"
-            strokeWidth="1"
-          />
-          <text x={padL - 4} y={padT + 4} textAnchor="end" fontSize="9" fill="#64748b">
-            {maxWater.toFixed(0)}g
-          </text>
-          <text x={padL - 4} y={padT + plotH} textAnchor="end" fontSize="9" fill="#64748b">
-            0
-          </text>
-          <text x={svgW - padR} y={svgH - 3} textAnchor="end" fontSize="9" fill="#64748b">
-            {params.duration}秒
-          </text>
-          <text x={padL} y={svgH - 3} textAnchor="start" fontSize="9" fill="#64748b">
-            0秒
-          </text>
-
-          {/* Faint reference curve */}
-          <path
-            d={fullPath}
-            fill="none"
-            stroke="#e2e8f0"
-            strokeWidth="2"
-            strokeDasharray="3 3"
-          />
-
-          {/* Elapsed progress curve */}
-          {activePath && (
-            <path
-              d={activePath}
-              fill="none"
-              stroke="#0284c7"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-            />
-          )}
-
-          {/* Current position dot */}
-          <circle cx={curX} cy={curY} r="4" fill="#059669" stroke="#ffffff" strokeWidth="1.5" />
-        </svg>
       </div>
     </div>
   );

@@ -103,7 +103,7 @@ export interface ClassroomMission {
 export const MATERIALS: MaterialConfig[] = [
   {
     id: 'wet_wipe',
-    name: '8×8 cm 濕紙巾',
+    name: '8×8 cm 濕紙巾（乾重 2g）',
     shortName: '濕紙巾',
     badge: '教案標準',
     description: '薄型不織布纖維，孔隙大、透水性高，為本教案實作標準材料。',
@@ -118,7 +118,7 @@ export const MATERIALS: MaterialConfig[] = [
   },
   {
     id: 'sponge',
-    name: '微濕海綿塊',
+    name: '微濕海綿塊（乾重 5g）',
     shortName: '微濕海綿',
     badge: '教案備選',
     description: '多孔隙泡棉結構，吸水量非常大，旋轉時能甩出大量水珠。',
@@ -133,7 +133,7 @@ export const MATERIALS: MaterialConfig[] = [
   },
   {
     id: 'cotton_towel',
-    name: '純棉小毛巾',
+    name: '純棉小毛巾（乾重 15g）',
     shortName: '純棉毛巾',
     description: '天然棉質纖維親水性強，抓水能力高，需要較高轉速或時間才易甩乾。',
     dryWeight: 15.0,
@@ -147,7 +147,7 @@ export const MATERIALS: MaterialConfig[] = [
   },
   {
     id: 'polyester',
-    name: '聚酯運動布',
+    name: '聚酯運動布（乾重 10g）',
     shortName: '運動排汗布',
     description: '疏水性合成纖維不易鎖水，脫水速度快、殘留水分最少。',
     dryWeight: 10.0,
@@ -161,7 +161,7 @@ export const MATERIALS: MaterialConfig[] = [
   },
   {
     id: 'denim',
-    name: '厚重牛仔布',
+    name: '厚重牛仔布（乾重 25g）',
     shortName: '厚牛仔布',
     description: '織紋緊密厚重，水分不易穿透布層，是脫水難度最高的材質。',
     dryWeight: 25.0,

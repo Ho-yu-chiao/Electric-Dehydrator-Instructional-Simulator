@@ -469,6 +469,9 @@ export const WorksheetPrintView: React.FC<WorksheetPrintViewProps> = ({
                     </td>
                     <td className="border-b border-r border-slate-200 px-1.5 py-1.5">
                       {getMaterial(rec.params.materialId).shortName}
+                      <span className="text-[10px] text-slate-500">
+                        （乾{getMaterial(rec.params.materialId).dryWeight}g）
+                      </span>
                     </td>
                     <td className="border-b border-r border-slate-200 px-1.5 py-1.5">
                       {getPlacement(rec.params.placementId).shortName}

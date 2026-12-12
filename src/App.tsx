@@ -549,7 +549,7 @@ export function App() {
                           }`}
                         >
                           <div className="flex w-full items-center justify-between gap-1">
-                            <span className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                            <span className="flex items-center gap-1 text-xs font-bold text-slate-800">
                               <span
                                 className="inline-block h-3 w-3 shrink-0 rounded-full border"
                                 style={{
@@ -557,16 +557,21 @@ export function App() {
                                   borderColor: mat.strokeColor,
                                 }}
                               />
-                              {mat.shortName}
+                              <span>
+                                {mat.shortName}
+                                <span className="font-semibold text-slate-500">
+                                  （乾{mat.dryWeight}g）
+                                </span>
+                              </span>
                             </span>
                             {mat.badge && (
-                              <span className="rounded bg-emerald-100 px-1 py-0.2 text-[9px] font-bold text-emerald-800">
+                              <span className="shrink-0 rounded bg-emerald-100 px-1 py-0.2 text-[9px] font-bold text-emerald-800">
                                 {mat.badge}
                               </span>
                             )}
                           </div>
                           <span className="mt-1 text-[10px] text-slate-500">
-                            乾 {mat.dryWeight}g + 水 {mat.initialWater}g
+                            含水 {mat.initialWater}g・濕重 {mat.dryWeight + mat.initialWater}g
                           </span>
                         </button>
                       );
@@ -919,6 +924,9 @@ export function App() {
                               </td>
                               <td className="py-1.5">
                                 {getMaterial(r.params.materialId).shortName}
+                                <span className="text-[10.5px] text-slate-500">
+                                  （乾{getMaterial(r.params.materialId).dryWeight}g）
+                                </span>
                               </td>
                               <td className="py-1.5">
                                 {getPlacement(r.params.placementId).shortName}

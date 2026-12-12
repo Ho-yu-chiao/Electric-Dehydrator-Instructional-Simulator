@@ -150,7 +150,7 @@ export const DigitalScale: React.FC<DigitalScaleProps> = ({
             <span className="ml-0.5 text-xs font-bold">%</span>
           </div>
           <div className="text-[10.5px] text-emerald-700/80">
-            甩出 ÷ 原含水量
+            減少水量 ÷ 原本水量
           </div>
         </div>
 

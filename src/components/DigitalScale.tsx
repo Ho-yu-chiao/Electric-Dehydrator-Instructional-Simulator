@@ -72,9 +72,13 @@ export const DigitalScale: React.FC<DigitalScaleProps> = ({
                 脫水前：<span className="font-mono font-bold text-white">{frame.initialWeight.toFixed(1)} g</span>
               </div>
               <div className="text-slate-400">
-                乾重 / 含水：
+                乾重：
                 <span className="font-mono text-slate-200">
-                  {frame.dryWeight.toFixed(1)} / {frame.initialWater.toFixed(1)} g
+                  {frame.dryWeight.toFixed(1)}g
+                </span>{' '}
+                原含水量：
+                <span className="font-mono text-slate-200">
+                  {frame.initialWater.toFixed(1)}g
                 </span>
               </div>
             </div>

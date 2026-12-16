@@ -564,11 +564,6 @@ export function App() {
                                 </span>
                               </span>
                             </span>
-                            {mat.badge && (
-                              <span className="shrink-0 rounded bg-emerald-100 px-1 py-0.2 text-[9px] font-bold text-emerald-800">
-                                {mat.badge}
-                              </span>
-                            )}
                           </div>
                           <span className="mt-1 text-[10px] text-slate-500">
                             含水 {mat.initialWater}g・濕重 {mat.dryWeight + mat.initialWater}g
@@ -605,17 +600,6 @@ export function App() {
                             <span className="text-xs font-bold text-slate-800">
                               {pl.shortName}
                             </span>
-                            {pl.badge && (
-                              <span
-                                className={`rounded px-1 py-0.2 text-[9px] font-bold ${
-                                  pl.id === 'even_wall'
-                                    ? 'bg-emerald-100 text-emerald-800'
-                                    : 'bg-red-100 text-red-700'
-                                }`}
-                              >
-                                {pl.badge}
-                              </span>
-                            )}
                           </div>
                           <span className="mt-0.5 line-clamp-2 text-[10px] leading-tight text-slate-500">
                             {pl.id === 'crumpled'

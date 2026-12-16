@@ -27,4 +27,4 @@
 
 ## 線上體驗
 
-- GitHub Pages：`https://ho-yu-chiao.github.io/spin-dryer-simulator/`
+- GitHub Pages：`https://ho-yu-chiao.github.io/Electric-Dehydrator-Instructional-Simulator/`

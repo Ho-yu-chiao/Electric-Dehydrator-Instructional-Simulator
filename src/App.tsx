@@ -95,7 +95,7 @@ export function App() {
   const [isFinished, setIsFinished] = useState<boolean>(false);
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(2);
   const [showAnnotations, setShowAnnotations] = useState<boolean>(true);
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [guideOpen, setGuideOpen] = useState<boolean>(false);
   const [activeMission, setActiveMission] = useState<ClassroomMission | null>(null);
 
@@ -381,7 +381,7 @@ export function App() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-500">
-                國小六年級自然與科技跨領域教案（第三組）
+                國小六年級自然與科技跨領域教案
               </p>
             </div>
           </div>
@@ -1291,7 +1291,7 @@ export function App() {
 
       {/* Quick Footer (screen only) */}
       <footer className="no-print mt-8 border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-        國小科技資訊教育教案（第三組）《電動脫水機》活動三互動模擬器・支援變因控制探究、統計圖表繪製與 A4 學習單列印
+        國小六年級自然與科技跨領域教案《電動脫水機》活動三互動模擬器・支援變因控制探究、統計圖表繪製與 A4 學習單列印
       </footer>
     </div>
   );

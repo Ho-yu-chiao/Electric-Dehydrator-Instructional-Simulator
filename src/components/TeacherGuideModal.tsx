@@ -26,7 +26,7 @@ export const TeacherGuideModal: React.FC<TeacherGuideModalProps> = ({
         <div className="flex items-start justify-between border-b border-slate-200 pb-4">
           <div>
             <span className="inline-block rounded-md bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-              國小科技資訊教育教案（第三組）・活動三（40分鐘）
+              國小六年級自然與科技跨領域教案・活動三（40分鐘）
             </span>
             <h2 className="mt-1.5 flex items-center gap-2 text-xl font-black text-slate-900">
               <BookOpen className="h-5 w-5 text-emerald-600" />

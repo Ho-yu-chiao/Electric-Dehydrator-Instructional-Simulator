@@ -842,7 +842,7 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
       <div className="pointer-events-none absolute top-2.5 right-3 flex items-center gap-2">
         {isRunning && frame.vibrationIndex >= 68 && (
           <span className="animate-pulse rounded-full bg-red-600 px-2.5 py-1 text-xs font-bold text-white shadow">
-            ⚠️ 重心偏置！機體劇烈震動
+            ⚠️ 重心偏置！機體劇烈震動碰撞
           </span>
         )}
         <span

@@ -560,27 +560,45 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
       ctx.fillRect(sideCx - 92, baseTopY + 54, 18, 4);
       ctx.fillRect(sideCx + 74, baseTopY + 54, 18, 4);
 
-      // Battery Box (電池盒) on right side of base
-      const batX = sideCx + 114;
+      // Battery Box (電池盒 - 兩顆 AA 電池反向串聯 3V) on right side of base
+      const batX = sideCx + 112;
       const batY = baseTopY - 22;
+      const batW = 64;
+      const batH = 44;
       ctx.fillStyle = '#1e293b';
       ctx.strokeStyle = '#0f172a';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(batX, batY, 54, 42, 5);
+      ctx.roundRect(batX, batY, batW, batH, 5);
       ctx.fill();
       ctx.stroke();
 
-      // Two AA batteries inside box
+      // Right-side metal series bridge connecting top (-) to bottom (+)
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(batX + batW - 6, batY + 8, 3, 28);
+
+      // Top AA battery: (+) nub on LEFT (connected to red + wire), (-) on RIGHT
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(batX + 4, batY + 9, 3, 7); // (+) metal nub on left
       ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(batX + 6, batY + 6, 42, 12);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(batX + 6, batY + 23, 42, 12);
+      ctx.fillRect(batX + 7, batY + 6, 13, 13); // (+) gold cap band on left
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(batX + 20, batY + 6, 36, 13); // battery body to right (-)
+
+      // Bottom AA battery: (-) on LEFT (connected to black - wire), (+) nub on RIGHT
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(batX + 7, batY + 25, 36, 13); // battery body from left (-)
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(batX + 43, batY + 25, 13, 13); // (+) gold cap band on right
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(batX + 56, batY + 28, 3, 7); // (+) metal nub on right
+
+      // Polarity & voltage markings (+ 1.5V - / - 1.5V +)
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 9px sans-serif';
+      ctx.font = '700 8.5px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('1.5V +', batX + 27, batY + 15);
-      ctx.fillText('1.5V +', batX + 27, batY + 32);
+      ctx.fillText('+  1.5V  −', batX + 32, batY + 15.5);
+      ctx.fillText('−  1.5V  +', batX + 32, batY + 34.5);
 
       // Electric Motor (電機) mounted under base center
       ctx.fillStyle = '#cbd5e1';
@@ -807,7 +825,7 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
         ctx.fillText(`甩出積水：${f.waterRemoved.toFixed(1)} g`, shellX - 68, baseTopY - 14);
         ctx.fillStyle = '#0f172a';
         ctx.textAlign = 'center';
-        ctx.fillText('電池盒', batX + 27, batY - 8);
+        ctx.fillText('電池盒（串聯）', batX + 32, batY - 8);
       }
 
       // Energy conversion indicator badge at bottom right

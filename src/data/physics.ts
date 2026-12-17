@@ -79,6 +79,7 @@ export interface ExperimentRecord {
   stabilityLevel: 'stable' | 'mild' | 'moderate' | 'severe';
   centrifugalG: number;
   selected: boolean;
+  studentWaterRemoved?: string;
 }
 
 export interface VariableControlAnalysis {

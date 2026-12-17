@@ -10,6 +10,7 @@ interface DigitalScaleProps {
   frame: SimulationFrame;
   isRunning: boolean;
   isFinished: boolean;
+  hideWaterRemoved?: boolean;
 }
 
 export const DigitalScale: React.FC<DigitalScaleProps> = ({
@@ -17,6 +18,7 @@ export const DigitalScale: React.FC<DigitalScaleProps> = ({
   frame,
   isRunning,
   isFinished,
+  hideWaterRemoved = false,
 }) => {
   const progressPct =
     params.duration > 0 ? Math.min(100, (frame.elapsed / params.duration) * 100) : 0;
@@ -101,13 +103,26 @@ export const DigitalScale: React.FC<DigitalScaleProps> = ({
             <Droplets className="h-3.5 w-3.5" />
             <span>甩出水量</span>
           </div>
-          <div className="my-1 font-mono text-2xl font-black text-sky-700">
-            {frame.waterRemoved.toFixed(1)}
-            <span className="ml-0.5 text-xs font-bold">g</span>
-          </div>
-          <div className="text-[10.5px] text-sky-700/80">
-            脫水前 − 脫水後
-          </div>
+          {hideWaterRemoved ? (
+            <>
+              <div className="my-1 font-mono text-2xl font-black text-sky-700/70">
+                ？<span className="ml-0.5 text-xs font-bold">g</span>
+              </div>
+              <div className="text-[10.5px] font-semibold text-amber-700">
+                請自行計算（脫前 − 脫後）
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="my-1 font-mono text-2xl font-black text-sky-700">
+                {frame.waterRemoved.toFixed(1)}
+                <span className="ml-0.5 text-xs font-bold">g</span>
+              </div>
+              <div className="text-[10.5px] text-sky-700/80">
+                脫水前 − 脫水後
+              </div>
+            </>
+          )}
         </div>
 
         <div className="flex flex-col justify-between rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 shadow-sm">

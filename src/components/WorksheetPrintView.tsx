@@ -43,6 +43,9 @@ interface WorksheetPrintViewProps {
   form: WorksheetFormState;
   onChangeForm: (next: WorksheetFormState) => void;
   onExportCsv: () => void;
+  hideWaterRemoved: boolean;
+  onToggleHideWaterRemoved: (val: boolean) => void;
+  onUpdateStudentWaterRemoved: (id: string, value: string) => void;
 }
 
 export const WorksheetPrintView: React.FC<WorksheetPrintViewProps> = ({
@@ -50,10 +53,12 @@ export const WorksheetPrintView: React.FC<WorksheetPrintViewProps> = ({
   form,
   onChangeForm,
   onExportCsv,
+  hideWaterRemoved,
+  onToggleHideWaterRemoved,
+  onUpdateStudentWaterRemoved,
 }) => {
   const [includeData, setIncludeData] = useState(true);
   const [includeChart, setIncludeChart] = useState(true);
-  const [hideWaterDiffForMath, setHideWaterDiffForMath] = useState(false);
   const [showHighlightHint, setShowHighlightHint] = useState(true);
   const [chartType, setChartType] = useState<ChartType>('bar');
   const [metric, setMetric] = useState<ChartMetric>('dehydrationRate');
@@ -159,14 +164,20 @@ export const WorksheetPrintView: React.FC<WorksheetPrintViewProps> = ({
             內嵌統計圖表（不勾選則改印空白方格紙）
           </label>
 
-          <label className="inline-flex cursor-pointer items-center gap-1.5">
+          <label
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 transition ${
+              hideWaterRemoved
+                ? 'bg-amber-100 font-bold text-amber-900 ring-1 ring-amber-300'
+                : ''
+            }`}
+          >
             <input
               type="checkbox"
-              checked={hideWaterDiffForMath}
-              onChange={(e) => setHideWaterDiffForMath(e.target.checked)}
-              className="h-4 w-4 rounded accent-emerald-600"
+              checked={hideWaterRemoved}
+              onChange={(e) => onToggleHideWaterRemoved(e.target.checked)}
+              className="h-4 w-4 rounded accent-amber-600"
             />
-            留白「甩出水量」讓學生自己手算減法
+            教師選項：留白「甩出水量」讓學生自己填
           </label>
 
           <label className="inline-flex cursor-pointer items-center gap-1.5">
@@ -489,10 +500,29 @@ export const WorksheetPrintView: React.FC<WorksheetPrintViewProps> = ({
                       {rec.finalWeight.toFixed(1)}
                     </td>
                     <td className="border-b border-r border-slate-200 px-1.5 py-1.5 font-mono font-bold text-sky-800">
-                      {hideWaterDiffForMath ? '' : rec.waterRemoved.toFixed(1)}
+                      {hideWaterRemoved ? (
+                        <>
+                          <input
+                            type="text"
+                            inputMode="decimal"
+                            value={rec.studentWaterRemoved ?? ''}
+                            onChange={(e) =>
+                              onUpdateStudentWaterRemoved(rec.id, e.target.value)
+                            }
+                            placeholder="自己填"
+                            aria-label={`實驗 #${rec.trialNumber} 甩出水量`}
+                            className="no-print w-14 rounded border border-dashed border-amber-400 bg-amber-50/60 px-1 py-0.5 text-center font-mono text-[11px] font-bold text-sky-900 placeholder:font-sans placeholder:font-normal placeholder:text-amber-600/80 focus:border-amber-600 focus:bg-white focus:outline-none"
+                          />
+                          <span className="print-only hidden">
+                            {rec.studentWaterRemoved?.trim() || ''}
+                          </span>
+                        </>
+                      ) : (
+                        rec.waterRemoved.toFixed(1)
+                      )}
                     </td>
                     <td className="border-b border-r border-slate-200 px-1.5 py-1.5 font-mono font-bold text-emerald-800">
-                      {hideWaterDiffForMath ? '' : `${rec.dehydrationRate.toFixed(1)}%`}
+                      {`${rec.dehydrationRate.toFixed(1)}%`}
                     </td>
                     <td className="border-b border-slate-200 px-1.5 py-1.5 font-medium">
                       {rec.stabilityLabel}
@@ -541,6 +571,7 @@ export const WorksheetPrintView: React.FC<WorksheetPrintViewProps> = ({
                 chartType={chartType}
                 metric={metric}
                 compact
+                hideWaterRemoved={hideWaterRemoved}
               />
             ) : (
               /* Printable Graph Grid Template for Hand-Drawing Charts (Page 11 Pedagogy!) */

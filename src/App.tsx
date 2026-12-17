@@ -13,6 +13,7 @@ import {
   Info,
   Layers,
   Pause,
+  PencilLine,
   Play,
   Printer,
   RotateCcw,
@@ -56,6 +57,7 @@ type ActiveTab = 'lab' | 'data' | 'worksheet';
 
 const STORAGE_RECORDS_KEY = 'spin-dryer-sim-records-v1';
 const STORAGE_FORM_KEY = 'spin-dryer-sim-worksheet-v1';
+const STORAGE_HIDE_WATER_KEY = 'spin-dryer-sim-hide-water-v1';
 
 function getTodayStr(): string {
   const d = new Date();
@@ -98,6 +100,13 @@ export function App() {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [guideOpen, setGuideOpen] = useState<boolean>(false);
   const [activeMission, setActiveMission] = useState<ClassroomMission | null>(null);
+  const [hideWaterRemoved, setHideWaterRemoved] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STORAGE_HIDE_WATER_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
 
   // Chart state on Data tab
   const [chartType, setChartType] = useState<ChartType>('bar');
@@ -146,6 +155,14 @@ export function App() {
       // ignore
     }
   }, [worksheetForm]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_HIDE_WATER_KEY, String(hideWaterRemoved));
+    } catch {
+      // ignore
+    }
+  }, [hideWaterRemoved]);
 
   const frame = useMemo(
     () => computeSimulationFrame(params, elapsed),
@@ -274,6 +291,14 @@ export function App() {
     );
   };
 
+  const handleUpdateStudentWaterRemoved = (id: string, value: string) => {
+    setRecords((prev) =>
+      prev.map((r) =>
+        r.id === id ? { ...r, studentWaterRemoved: value } : r
+      )
+    );
+  };
+
   const handleDeleteRecord = (id: string) => {
     setRecords((prev) => prev.filter((r) => r.id !== id));
   };
@@ -312,7 +337,7 @@ export function App() {
       r.params.duration,
       r.initialWeight.toFixed(1),
       r.finalWeight.toFixed(1),
-      r.waterRemoved.toFixed(1),
+      hideWaterRemoved ? (r.studentWaterRemoved?.trim() ?? '') : r.waterRemoved.toFixed(1),
       `${r.dehydrationRate.toFixed(1)}%`,
       r.vibrationIndex,
       r.stabilityLabel,
@@ -433,6 +458,20 @@ export function App() {
 
           {/* Utility Buttons */}
           <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setHideWaterRemoved((v) => !v)}
+              title="教師選項：留白甩出水量，讓學生自行用「脫水前 − 脫水後」計算填寫"
+              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
+                hideWaterRemoved
+                  ? 'border-amber-300 bg-amber-100 text-amber-900 shadow-2xs'
+                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              <PencilLine className="h-3.5 w-3.5" />
+              <span>{hideWaterRemoved ? '留白甩出水量：開' : '留白甩出水量'}</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setShowAnnotations((v) => !v)}
@@ -773,6 +812,7 @@ export function App() {
                   isRunning={isRunning}
                   showAnnotations={showAnnotations}
                   playbackSpeed={playbackSpeed}
+                  hideWaterRemoved={hideWaterRemoved}
                 />
 
                 {/* Electronic Scale & Live Curve */}
@@ -781,6 +821,7 @@ export function App() {
                   frame={frame}
                   isRunning={isRunning}
                   isFinished={isFinished}
+                  hideWaterRemoved={hideWaterRemoved}
                 />
 
                 {/* Current Material & Placement Quick Insight */}
@@ -924,7 +965,24 @@ export function App() {
                                 {r.finalWeight.toFixed(1)}g
                               </td>
                               <td className="py-1.5 font-mono font-bold text-sky-700">
-                                {r.waterRemoved.toFixed(1)}g
+                                {hideWaterRemoved ? (
+                                  <input
+                                    type="text"
+                                    inputMode="decimal"
+                                    value={r.studentWaterRemoved ?? ''}
+                                    onChange={(e) =>
+                                      handleUpdateStudentWaterRemoved(
+                                        r.id,
+                                        e.target.value
+                                      )
+                                    }
+                                    placeholder="自己填"
+                                    aria-label={`實驗 #${r.trialNumber} 甩出水量`}
+                                    className="w-16 rounded border border-dashed border-amber-400 bg-amber-50/70 px-1.5 py-0.5 text-center font-mono text-xs font-bold text-sky-900 placeholder:font-sans placeholder:font-normal placeholder:text-amber-600/80 focus:border-amber-600 focus:bg-white focus:outline-none"
+                                  />
+                                ) : (
+                                  `${r.waterRemoved.toFixed(1)}g`
+                                )}
                               </td>
                               <td className="py-1.5 font-mono font-bold text-emerald-700">
                                 {r.dehydrationRate.toFixed(1)}%
@@ -1031,6 +1089,7 @@ export function App() {
                 records={selectedRecords}
                 chartType={chartType}
                 metric={chartMetric}
+                hideWaterRemoved={hideWaterRemoved}
               />
             </div>
 
@@ -1202,7 +1261,24 @@ export function App() {
                             {rec.finalWeight.toFixed(1)}
                           </td>
                           <td className="px-2 py-2 font-mono font-bold text-sky-700">
-                            {rec.waterRemoved.toFixed(1)}
+                            {hideWaterRemoved ? (
+                              <input
+                                type="text"
+                                inputMode="decimal"
+                                value={rec.studentWaterRemoved ?? ''}
+                                onChange={(e) =>
+                                  handleUpdateStudentWaterRemoved(
+                                    rec.id,
+                                    e.target.value
+                                  )
+                                }
+                                placeholder="請填寫"
+                                aria-label={`實驗 #${rec.trialNumber} 甩出水量`}
+                                className="w-16 rounded border border-dashed border-amber-400 bg-amber-50/70 px-1.5 py-0.5 text-center font-mono text-xs font-bold text-sky-900 placeholder:font-sans placeholder:font-normal placeholder:text-amber-600/80 focus:border-amber-600 focus:bg-white focus:outline-none"
+                              />
+                            ) : (
+                              rec.waterRemoved.toFixed(1)
+                            )}
                           </td>
                           <td className="px-2 py-2 font-mono font-bold text-emerald-700">
                             {rec.dehydrationRate.toFixed(1)}%
@@ -1261,6 +1337,9 @@ export function App() {
             form={worksheetForm}
             onChangeForm={setWorksheetForm}
             onExportCsv={handleExportCsv}
+            hideWaterRemoved={hideWaterRemoved}
+            onToggleHideWaterRemoved={setHideWaterRemoved}
+            onUpdateStudentWaterRemoved={handleUpdateStudentWaterRemoved}
           />
         )}
       </main>

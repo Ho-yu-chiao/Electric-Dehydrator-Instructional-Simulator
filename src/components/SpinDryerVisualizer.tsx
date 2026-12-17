@@ -32,6 +32,7 @@ interface SpinDryerVisualizerProps {
   isRunning: boolean;
   showAnnotations: boolean;
   playbackSpeed: number;
+  hideWaterRemoved?: boolean;
 }
 
 function drawMaterialTopDown(
@@ -194,6 +195,7 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
   isRunning,
   showAnnotations,
   playbackSpeed,
+  hideWaterRemoved = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stateRef = useRef({
@@ -205,8 +207,22 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
   });
 
   // Keep latest props in ref for smooth 60fps animation loop without restarting RAF
-  const propsRef = useRef({ params, frame, isRunning, showAnnotations, playbackSpeed });
-  propsRef.current = { params, frame, isRunning, showAnnotations, playbackSpeed };
+  const propsRef = useRef({
+    params,
+    frame,
+    isRunning,
+    showAnnotations,
+    playbackSpeed,
+    hideWaterRemoved,
+  });
+  propsRef.current = {
+    params,
+    frame,
+    isRunning,
+    showAnnotations,
+    playbackSpeed,
+    hideWaterRemoved,
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -226,6 +242,7 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
         frame: f,
         isRunning: running,
         showAnnotations: annotate,
+        hideWaterRemoved: maskWater,
       } = propsRef.current;
 
       const st = stateRef.current;
@@ -822,7 +839,11 @@ export const SpinDryerVisualizer: React.FC<SpinDryerVisualizerProps> = ({
         ctx.textAlign = 'left';
         ctx.fillText('透明蓋（安全防護）', sideCx + 24, shellY - 16);
         ctx.fillStyle = '#0284c7';
-        ctx.fillText(`甩出積水：${f.waterRemoved.toFixed(1)} g`, shellX - 68, baseTopY - 14);
+        ctx.fillText(
+          maskWater ? '甩出積水：？ g' : `甩出積水：${f.waterRemoved.toFixed(1)} g`,
+          shellX - 68,
+          baseTopY - 14
+        );
         ctx.fillStyle = '#0f172a';
         ctx.textAlign = 'center';
         ctx.fillText('電池盒（串聯）', batX + 32, batY - 8);

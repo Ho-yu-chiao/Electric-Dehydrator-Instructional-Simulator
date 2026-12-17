@@ -14,6 +14,7 @@ interface ExperimentChartProps {
   chartType: ChartType;
   metric: ChartMetric;
   compact?: boolean;
+  hideWaterRemoved?: boolean;
 }
 
 const MIN_SLOT_WIDTH = 108;
@@ -23,6 +24,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
   chartType,
   metric,
   compact = false,
+  hideWaterRemoved = false,
 }) => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [scrollState, setScrollState] = useState({
@@ -70,9 +72,23 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
   }
 
   const isRate = metric === 'dehydrationRate';
-  const values = records.map((r) =>
-    isRate ? r.dehydrationRate : r.waterRemoved
-  );
+
+  const getPointMetric = (r: ExperimentRecord): { val: number; label: string } => {
+    if (isRate) {
+      return { val: r.dehydrationRate, label: `${r.dehydrationRate.toFixed(1)}%` };
+    }
+    if (hideWaterRemoved) {
+      const raw = (r.studentWaterRemoved ?? '').trim();
+      const parsed = Number(raw);
+      if (raw !== '' && Number.isFinite(parsed) && parsed >= 0) {
+        return { val: parsed, label: `${parsed.toFixed(1)}g` };
+      }
+      return { val: 0, label: '？g' };
+    }
+    return { val: r.waterRemoved, label: `${r.waterRemoved.toFixed(1)}g` };
+  };
+
+  const values = records.map((r) => getPointMetric(r).val);
   const rawMax = Math.max(...values, isRate ? 100 : 10);
   const yMax = isRate ? 100 : Math.ceil(rawMax / 5) * 5;
   const ticks = 5;
@@ -119,10 +135,10 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
     const stepX = plotW / Math.max(records.length, 1);
 
     const lineCoords = records.map((r, i) => {
-      const val = isRate ? r.dehydrationRate : r.waterRemoved;
+      const { val, label } = getPointMetric(r);
       const cx = padL + stepX * i + stepX / 2;
       const cy = padT + plotH - (val / yMax) * plotH;
-      return { cx, cy, val, r };
+      return { cx, cy, val, label, r };
     });
 
     const linePath = lineCoords
@@ -197,7 +213,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
 
           {chartType === 'bar' &&
             records.map((r, i) => {
-              const val = isRate ? r.dehydrationRate : r.waterRemoved;
+              const { val, label } = getPointMetric(r);
               const barW = Math.min(48, stepX * 0.56);
               const barH = (val / yMax) * plotH;
               const x = padL + stepX * i + (stepX - barW) / 2;
@@ -221,7 +237,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
                     fontWeight="700"
                     fill="#0f172a"
                   >
-                    {isRate ? `${val.toFixed(1)}%` : `${val.toFixed(1)}g`}
+                    {label}
                   </text>
                 </g>
               );
@@ -242,7 +258,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
                   />
                 </>
               )}
-              {lineCoords.map(({ cx, cy, val, r }) => (
+              {lineCoords.map(({ cx, cy, label, r }) => (
                 <g key={r.id}>
                   <circle
                     cx={cx}
@@ -260,7 +276,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
                     fontWeight="700"
                     fill="#0f172a"
                   >
-                    {isRate ? `${val.toFixed(1)}%` : `${val.toFixed(1)}g`}
+                    {label}
                   </text>
                 </g>
               ))}
@@ -338,10 +354,10 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
   const isScrollable = scrollState.maxScroll > 2;
 
   const lineCoords = records.map((r, i) => {
-    const val = isRate ? r.dehydrationRate : r.waterRemoved;
+    const { val, label } = getPointMetric(r);
     const cx = stepX * i + stepX / 2;
     const cy = padT + plotH - (val / yMax) * plotH;
-    return { cx, cy, val, r };
+    return { cx, cy, val, label, r };
   });
 
   const linePath = lineCoords
@@ -516,7 +532,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
             {/* Bar Chart */}
             {chartType === 'bar' &&
               records.map((r, i) => {
-                const val = isRate ? r.dehydrationRate : r.waterRemoved;
+                const { val, label } = getPointMetric(r);
                 const barW = Math.min(54, stepX * 0.52);
                 const barH = (val / yMax) * plotH;
                 const x = stepX * i + (stepX - barW) / 2;
@@ -542,7 +558,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
                       fontWeight="700"
                       fill="#0f172a"
                     >
-                      {isRate ? `${val.toFixed(1)}%` : `${val.toFixed(1)}g`}
+                      {label}
                     </text>
                   </g>
                 );
@@ -564,7 +580,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
                     />
                   </>
                 )}
-                {lineCoords.map(({ cx, cy, val, r }) => (
+                {lineCoords.map(({ cx, cy, label, r }) => (
                   <g key={r.id}>
                     <circle
                       cx={cx}
@@ -582,7 +598,7 @@ export const ExperimentChart: React.FC<ExperimentChartProps> = ({
                       fontWeight="700"
                       fill="#0f172a"
                     >
-                      {isRate ? `${val.toFixed(1)}%` : `${val.toFixed(1)}g`}
+                      {label}
                     </text>
                   </g>
                 ))}

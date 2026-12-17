@@ -211,7 +211,7 @@ export const PLACEMENTS: PlacementConfig[] = [
     id: 'even_wall',
     name: '均勻攤平貼壁',
     shortName: '均勻貼壁',
-    description: '均勻鋪平貼於籃子內壁：重心平衡幾乎不晃，且旋轉半徑最大、離心力甩水效率最高！',
+    description: '均勻鋪平貼於籃子內壁：重心幾乎不偏移，且旋轉半徑最大、離心力甩水效率最高！',
     eccentricity: 0.06,
     drainageFactor: 1.15,
     rpmEfficiency: 1.0,
